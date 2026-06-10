@@ -1,0 +1,502 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>NOVA能碳智能体与物理AI算法 - 凌芯智能</title>
+    <meta
+      name="description"
+      content="了解凌芯智能NOVA能碳智能体、三层产品架构、物理AI算法能力与灵活合作方案。"
+    />
+    <meta
+      name="keywords"
+      content="凌芯智能,LynxCore,NOVA能碳智能体,物理AI,洁净室节能,工业能碳智能体,碳管理SaaS,虚拟电厂"
+    />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='8' fill='%2305020b'/%3E%3Cpath d='M18 14h8v28h20v8H18V14z' fill='%2300d4aa'/%3E%3C/svg%3E" />
+    <link rel="stylesheet" href="styles.css" />
+
+    <style>
+      /* 合作模式页签左侧实时滑钮：未选中=模式1，选中=模式2 */
+      .cooperation .tabs .tab {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 12px;
+      }
+
+      .cooperation .tabs .tab-switch-icon {
+        width: 25px;
+        height: 25px;
+        flex: 0 0 25px;
+        display: inline-block;
+        background-repeat: no-repeat;
+        background-position: center;
+        background-size: 25px 25px;
+        background-image: url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADIAAAAyCAYAAAAeP4ixAAAACXBIWXMAAAsTAAALEwEAmpwYAAACR0lEQVR4nO2Yu09VQRCHP1FI7EARpCNa4J+AtcEHqL0CRoREpVEJwUqwkEcLMcZoxMRHI5EbKyiJKBBjizaCrVYEgQK9EbLJkJwse88Dzp4LyXzJNmdnd+aXc2Z29oCiKIqiKIqyVzgGNAHtwH1Po118GF+pcgjoAKaBPLCR0cgDH0WYiWFXnAW+Zxj8RoHxDWjYqYg7Gb+BqPEfeJhUxGDIhkvAZ2AceJfyGJe9l0L8D8QV0VpgA+PgPFCKf0qBC8BMgVhaojaoAVYdSXfXsjsBnAZOASX+9HAAuOf4xFeA6rCFTx3qr8mcCbgTWLTmfwN9wGGPgq474npSyPgI8NcyNsIMZcCHiGT8Chz1KOa55W8dKI+TG6uB1zcSs7JMehRyHFiz/DW7DN9aRmPy/CTwL0GZNAXBF+8tX69dRp8so1vyvCdhvR/1KOS25ct0G9v4aRmZfsfwMqGQWY9CLlm+FlxGdjW6KM9HEwoxtd8Xly1fP/brp9UZ59N6k1Kyn8sw2V+5jFoso7VA+R2OKWLCo4gaR/m96jKscByIzwK9Ty5CxBc5VH3xIu6BiBz7doCmPdhqUW5KggXnfwEPPLcobY64HoctqJaGLLjANGxd0sBtUQvUA3UZNI3djqbxD1AVtbhZLjGu86FR+i7flMk5NueIw8R2Je5G/SG5sCx3k5yHi1VOzqHlEP+P9vtVNy9/WXZEg1z8iy1iHjjDLjkI3ACmivA7aEoqlokhVSol4Y2wXmAo5dErezeKL0VRFEVRFIXiswmXyjR78zJEKQAAAABJRU5ErkJggg==");
+        image-rendering: auto;
+        pointer-events: none;
+      }
+
+      .cooperation .tabs .tab.active .tab-switch-icon,
+      .cooperation .tabs .tab[aria-selected="true"] .tab-switch-icon {
+        background-image: url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADIAAAAyCAYAAAAeP4ixAAAACXBIWXMAAAsTAAALEwEAmpwYAAACCElEQVR4nO2YO09UQRTHf0TxsWwMNGuD0G0IZAssoJFNCLEydpJoyyp+AB6RoF/B+CUMxgYS5eEDAwVBaJAKXFulg0Q2ZOkuOWZIJuNF7+6Oh10zv+Q0c+f+7/nfO3ceBwKBQCAQCAQamitAF5AHhv9x5M2z5JleaAFGgQXgGIiUowzMA4+AVDUGLgKPgb1zSD46I34YQxeSmmgDPtZB4tEZ8d7k+Ec6geI5vOnnwBDQDlwCMkAvMA58jrmnaHKNJQ1sK4//J8DVBKPkTswL/mJy/o3Xyl+hj8poBRYdnRm3U17RxCGQozqagRVHb9DusKFo5D61kQH2Lb310ws5RRPy4zZRO2OObrc0TisauYcfUsCRpTsljZ8UZ6nYWaZKZi1tWff4pmRkC788tbR3paGkZET2az4ZsbRLmkZkDfBJwdL+KQ1flYzISuyTZ5b2jjQsN+jPPmdpf/ivpt8eRSMbnhbECUdXTpO/WFc086BGE9eBA0tvzb44oGikVOOmcdXRu+V2eqVoRo7Q/RWaaAOWHJ2XcR3TZoqMFGex6YRFhbsxO5AtUxyJpVNxXbG/zgvgNnDDHHXlP7gJTAKbMfdIjh1/c38NeKNsppJ4l6T4cIqUXB6aI2lUJ/Hd7K8Sl4NsUsbQWzOmtZMvm9FRSFikSISUL7OKJdMscNlX8oFAIBAIBALocwISgV3hbtCI6QAAAABJRU5ErkJggg==");
+      }
+
+      .cooperation .tabs .tab:not(.active):not([aria-selected="true"]) .tab-switch-icon {
+        background-image: url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADIAAAAyCAYAAAAeP4ixAAAACXBIWXMAAAsTAAALEwEAmpwYAAACR0lEQVR4nO2Yu09VQRCHP1FI7EARpCNa4J+AtcEHqL0CRoREpVEJwUqwkEcLMcZoxMRHI5EbKyiJKBBjizaCrVYEgQK9EbLJkJwse88Dzp4LyXzJNmdnd+aXc2Z29oCiKIqiKIqyVzgGNAHtwH1Po118GF+pcgjoAKaBPLCR0cgDH0WYiWFXnAW+Zxj8RoHxDWjYqYg7Gb+BqPEfeJhUxGDIhkvAZ2AceJfyGJe9l0L8D8QV0VpgA+PgPFCKf0qBC8BMgVhaojaoAVYdSXfXsjsBnAZOASX+9HAAuOf4xFeA6rCFTx3qr8mcCbgTWLTmfwN9wGGPgq474npSyPgI8NcyNsIMZcCHiGT8Chz1KOa55W8dKI+TG6uB1zcSs7JMehRyHFiz/DW7DN9aRmPy/CTwL0GZNAXBF+8tX69dRp8so1vyvCdhvR/1KOS25ct0G9v4aRmZfsfwMqGQWY9CLlm+FlxGdjW6KM9HEwoxtd8Xly1fP/brp9UZ59N6k1Kyn8sw2V+5jFoso7VA+R2OKWLCo4gaR/m96jKscByIzwK9Ty5CxBc5VH3xIu6BiBz7doCmPdhqUW5KggXnfwEPPLcobY64HoctqJaGLLjANGxd0sBtUQvUA3UZNI3djqbxD1AVtbhZLjGu86FR+i7flMk5NueIw8R2Je5G/SG5sCx3k5yHi1VOzqHlEP+P9vtVNy9/WXZEg1z8iy1iHjjDLjkI3ACmivA7aEoqlokhVSol4Y2wXmAo5dErezeKL0VRFEVRFIXiswmXyjR78zJEKQAAAABJRU5ErkJggg==");
+      }
+
+
+      /* 点击页签时，左侧滑钮轻微从左向右滑入，增强真实开关反馈 */
+      .cooperation .tabs .tab.is-switching .tab-switch-icon {
+        animation: tabSwitchSlide 260ms cubic-bezier(0.2, 0.85, 0.25, 1.18);
+      }
+
+      @keyframes tabSwitchSlide {
+        0% {
+          transform: translateX(-5px) scale(0.96);
+          opacity: 0.78;
+        }
+        62% {
+          transform: translateX(1.5px) scale(1.02);
+          opacity: 1;
+        }
+        100% {
+          transform: translateX(0) scale(1);
+          opacity: 1;
+        }
+      }
+
+
+
+      /* 合作方案标题区域微调：缩小上方留白，放大“合作方案” */
+      .cooperation {
+        padding-top: clamp(46px, 5vw, 70px) !important;
+      }
+
+      .cooperation > .section-heading.narrow {
+        margin-top: 0 !important;
+      }
+
+      .cooperation > .section-heading.narrow .section-kicker {
+        font-size: clamp(24px, 2vw, 32px) !important;
+        line-height: 1.25;
+      }
+
+
+      /* 企业获得的保障：去掉外层框，标题与卡片和上方内容左侧对齐 */
+      .guarantee-section {
+        width: 100%;
+        margin-top: clamp(24px, 3vw, 36px);
+        padding: 0;
+        border: 0;
+        border-radius: 0;
+        background: transparent;
+        box-shadow: none;
+      }
+
+      .guarantee-title {
+        margin: 0 0 clamp(16px, 2vw, 22px);
+        color: #6c45c5;
+        font-size: clamp(26px, 2.25vw, 34px);
+        line-height: 1.25;
+        font-weight: 400;
+        letter-spacing: 0.01em;
+      }
+
+      .guarantee-cards {
+        display: grid;
+        width: 100%;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: clamp(18px, 2vw, 24px);
+      }
+
+      .guarantee-card {
+        min-height: 132px;
+        padding: clamp(20px, 2vw, 26px);
+        border: 1px solid rgba(116, 83, 204, 0.18);
+        border-radius: 16px;
+        background: rgba(255, 255, 255, 0.86);
+        box-shadow: 0 14px 32px rgba(46, 30, 88, 0.08);
+        transition: transform 280ms ease, box-shadow 280ms ease, border-color 280ms ease;
+      }
+
+      .guarantee-card:hover {
+        transform: translateY(-4px);
+        border-color: rgba(116, 83, 204, 0.34);
+        box-shadow: 0 18px 40px rgba(46, 30, 88, 0.12);
+      }
+
+      .guarantee-card h3 {
+        margin: 0 0 12px;
+        color: #3f315f;
+        font-size: clamp(19px, 1.5vw, 23px);
+        line-height: 1.35;
+        font-weight: 800;
+      }
+
+      .guarantee-card p {
+        margin: 0;
+        color: #5a4d78;
+        font-size: clamp(16px, 1.18vw, 18px);
+        line-height: 1.75;
+        font-weight: 400;
+      }
+
+      @media (max-width: 860px) {
+        .guarantee-cards {
+          grid-template-columns: 1fr;
+        }
+
+        .guarantee-card {
+          min-height: auto;
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .cooperation .tabs .tab.is-switching .tab-switch-icon {
+          animation: none;
+        }
+      }
+    </style>
+  </head>
+  <body class="page-products">
+<div class="loader" aria-hidden="true">
+      <div class="loader-mark">LX</div>
+    </div>
+
+<header class="site-header">
+      <span class="sr-only">顶部导航栏</span>
+      <a class="brand" href="index.html" aria-label="凌芯智能首页">
+        <span class="brand-mark">L</span>
+        <span>
+          <strong>凌芯智能</strong>
+          <em>LynxCore</em>
+        </span>
+      </a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+      <nav id="site-nav" class="site-nav" aria-label="主导航">
+        <a href="index.html">首页</a>
+        <a href="products.html">产品与技术</a>
+        <a href="solutions.html">解决方案</a>
+        <a href="cases.html">典型案例</a>
+        <a href="about.html">关于我们</a>
+        <a href="contact.html">联系我们</a>
+      </nav>
+      <a class="lang-switch" href="#footer">EN</a>
+    </header>
+    <main>
+<section id="products" class="section products">
+        <div class="container">
+          <div class="section-heading reveal">
+            <p class="section-index">03 产品与技术（Products & Technology）</p>
+            <h2>NOVA能碳智能体 —— 新一代面向精密洁净室的AI能碳智能体</h2>
+            <p>让每一间洁净室成为智慧生命体</p>
+          </div>
+          <div class="product-hero">
+            <div class="product-copy reveal">
+              <p>
+                区别于传统集中式改造的重工程模式，凌芯智能自主研发的NOVA智能体，以“即插即用”的标准化软硬一体终端，将AI控制能力下沉至每一台电机、水泵、风机等终端设备，大幅降低实施门槛，将工程化改造转化为轻量化产品。
+              </p>
+              <div class="parameter-grid">
+                <span>部署时间：30分钟/台</span>
+                <span>端侧推理：&lt; 50ms</span>
+                <span>节能率：15% - 25%</span>
+                <span>投资回收期：&lt; 1年</span>
+              </div>
+            </div>
+            <div class="product-media reveal">
+              <img src="resource/image/设备图.png" alt="NOVA智能体产品图" />
+            </div>
+          </div>
+
+          <div class="architecture">
+            <article class="layer-card reveal">
+              <img src="resource/image/界面图.png" alt="NOVA智能终端设备图" />
+              <div>
+                <span>第一层：物理入口</span>
+                <h3>NOVA智能终端</h3>
+                <p>
+                  紧凑型集成工控机，工业级高可靠性设计，耐高温、抗干扰。核心搭载专利快接插头，通过标准化接口实现“即插即用”，无需破坏原有电路，将单机部署时长由数天缩短至30分钟。单机集成多协议网关、AI优化引擎与数据加密模块，实现“采-控-算”一体化。
+                </p>
+              </div>
+            </article>
+            <article class="layer-card reveal">
+              <img src="resource/image/数据1.jpg" alt="功能化算法包数据插图" />
+              <div>
+                <span>第二层：功能化算法包（软件赋能）</span>
+                <h3>焕能 / 启智 / 碳管理SaaS</h3>
+                <p>
+                  “焕能”软件包针对已安装变频器的“哑变频设备”，以物理AI算法驱动实时优化运行参数；“启智”一体机针对直接工频驱动的“裸机设备”，即插即用，将“能耗杀手”转化为智能单元；碳管理SaaS基于可信数据提供碳足迹自动核算、报告生成等服务。
+                </p>
+              </div>
+            </article>
+            <article class="layer-card reveal">
+              <img src="resource/image/数据2.jpg" alt="能碳智慧看板数据插图" />
+              <div>
+                <span>第三层：价值放大</span>
+                <h3>云端管理与交易平台</h3>
+                <p>
+                  能碳智慧看板实现全厂能源系统的“监+管+控”一体化，能耗数据透明可视。虚拟电厂（VPP）接口接入电力交易算法，将闲置能源资产转化为电力市场交易，实现从节能降耗到资产增收的跨越。
+                </p>
+              </div>
+            </article>
+          </div>
+
+          <div class="section-heading narrow reveal">
+            <p class="section-kicker">物理AI算法</p>
+            <h2>让工业优化可解释、可预测、可迁移</h2>
+            <p>
+              通用的数据AI模型往往缺乏对工业设备物理特性的理解，容易变成“黑盒”，导致控制震荡或失效。凌芯智能融合热力学、流体力学与深度学习，构建物理AI核心算法，将设备机理模型植入神经网络，让AI真正懂工业。
+            </p>
+          </div>
+          <div class="ai-grid">
+            <div class="ai-image reveal">
+              <img src="resource/image/AI.jpg" alt="物理AI算法示意图" />
+            </div>
+            <div class="ai-cards">
+              <article class="card reveal">
+                <h3>原子化建模与参数化封装</h3>
+                <p>自主开发Modelica库，将冷源、热源、输配、末端换热、空气交换等封装为标准化模型，已沉淀50+原子化场景模型。</p>
+              </article>
+              <article class="card reveal">
+                <h3>机理校准与可解释优化</h3>
+                <p>将物理多维约束植入模型校准过程，根据能源流动过程自动解耦、分步求解，让寻优过程可解释、可溯源。</p>
+              </article>
+              <article class="card reveal">
+                <h3>分布式多智能体协同控制</h3>
+                <p>从单台设备出发，面向工业设备约束定制多智能体协同共识算法，降低传统集中式控制的单点故障风险。</p>
+              </article>
+              <article class="card reveal">
+                <h3>边缘侧源荷储自主决策</h3>
+                <p>算法在终端运行，毫秒级实时响应，不依赖云端，支持断网自治与本地闭环，恢复网络后自动同步。</p>
+              </article>
+              <article class="card reveal">
+                <h3>数据飞轮效应</h3>
+                <p>每新增1台设备，系统即沉淀机理模型、工况数据与控制数据，数据复制边际成本持续下降，模型精度持续提升。</p>
+              </article>
+              <article class="card reveal">
+                <h3>安全约束与异常预警</h3>
+                <p>将温湿度、压差、设备负载与生产安全边界纳入算法约束，提前识别异常趋势，避免节能优化影响工艺稳定性。</p>
+              </article>
+            </div>
+          </div>
+
+          <div class="cooperation reveal">
+            <div class="section-heading narrow">
+              <p class="section-kicker">合作方案</p>
+              <h2>灵活的合作方案 —— 从“零风险验证”到“持续增值”</h2>
+              <p>
+                凌芯智能致力于以最低的门槛和最灵活的方式，帮助各类工业企业开启节能降碳之旅。多样化的合作模式，确保各类企业能以最适合自身预算和运营需求的方式，快速验证技术效果，并逐步释放能碳价值。
+              </p>
+            </div>
+            <div class="tabs" role="tablist" aria-label="合作模式">
+              <button class="tab active" type="button" role="tab" aria-selected="true" data-tab="mode-1">
+                <span class="tab-switch-icon" aria-hidden="true"></span>
+                <span>硬件买断 + 软件订阅</span>
+              </button>
+              <button class="tab" type="button" role="tab" aria-selected="false" data-tab="mode-2">
+                <span class="tab-switch-icon" aria-hidden="true"></span>
+                <span>设备租赁 + 按年服务</span>
+              </button>
+              <button class="tab" type="button" role="tab" aria-selected="false" data-tab="mode-3">
+                <span class="tab-switch-icon" aria-hidden="true"></span>
+                <span>零门槛部署 + 效果分成</span>
+              </button>
+            </div>
+            <div class="tab-panels">
+              <article id="mode-1" class="tab-panel active">
+                <h3>模式一：硬件买断 + 软件订阅</h3>
+                <p>适合希望一次性完成资产投入、长期自主运维的企业。企业一次性购买NOVA智能终端，同时按年订阅“焕能”/“启智”算法包及碳管理SaaS服务。典型方案为首年综合投入约2.5万元/台（含硬件与首年软件订阅），后续仅需支付年度软件订阅费用。</p>
+              </article>
+              <article id="mode-2" class="tab-panel">
+                <h3>模式二：设备租赁 + 按年服务</h3>
+                <p>适合希望大幅降低初期资金占用，用节能收益覆盖服务成本的企业。企业无需一次性购买硬件，改为分期租赁NOVA终端，并支付年度服务费。采用少量押金加年度服务费即可完成部署。</p>
+              </article>
+              <article id="mode-3" class="tab-panel">
+                <h3>模式三：零门槛部署 + 效果分成</h3>
+                <p>适合希望零前期投入、与凌芯共享节能收益的企业。凌芯免费提供硬件部署与技术支持，双方基于实际产生的节能收益或碳资产价值进行分成。项目无需任何前期投入，仅在实际产生节能或碳收益后按约定比例分成，实现风险共担、利益共享。</p>
+              </article>
+            </div>
+            <div class="logic-grid">
+              <article>降低门槛：通过即插即用的轻量化部署与灵活商务政策，以最小代价启动改造。</article>
+              <article>快速部署：30分钟不停产接入，快速获取真实节能数据，验证技术实效。</article>
+              <article>形成双向收益：不仅实现“省电”降本，更通过碳资产开发与电力市场交易实现“赚钱”增收。</article>
+              <article>持续订阅与生态增值：从单次合作转向持续性的SaaS服务与能碳生态收益，系统持续进化。</article>
+            </div>
+            <div class="guarantee-section reveal">
+              <h3 class="guarantee-title">企业获得的保障</h3>
+              <div class="guarantee-cards">
+                <article class="card guarantee-card reveal">
+                  <h3>快速见效</h3>
+                  <p>典型项目投资回收期 &lt; 1年</p>
+                </article>
+                <article class="card guarantee-card reveal">
+                  <h3>效果承诺</h3>
+                  <p>确定性节能算法，承诺可量化的节能效果</p>
+                </article>
+                <article class="card guarantee-card reveal">
+                  <h3>持续进化</h3>
+                  <p>越用越聪明，节能与增值空间不断扩大</p>
+                </article>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+          </main>
+<footer id="footer" class="footer">
+      <div class="container footer-grid">
+        <div class="footer-brand">
+          <h2>宁波凌芯智能科技有限公司</h2>
+          <p>专注工业能碳智能体，让每一间洁净室成为智慧生命体</p>
+          <p class="copyright">© 2026 LynxCore Intelligence. All Rights Reserved.<br />宁波凌芯智能科技有限公司 版权所有</p>
+        </div>
+        <div>
+          <h3>快捷导航</h3>
+          <a href="index.html">首页</a>
+          <a href="products.html">产品与技术</a>
+          <a href="solutions.html">解决方案</a>
+          <a href="cases.html">典型案例</a>
+          <a href="about.html">关于我们</a>
+          <a href="contact.html">联系我们</a>
+        </div>
+        <div>
+          <h3>核心产品与服务</h3>
+          <div class="footer-list">
+            <p>NOVA能碳智能体</p>
+            <p>物理AI算法</p>
+            <p>洁净室节能优化</p>
+            <p>碳管理SaaS</p>
+            <p>虚拟电厂接口</p>
+          </div>
+        </div>
+        <div>
+          <h3>重点服务行业</h3>
+          <div class="footer-list">
+            <p>半导体 / 泛半导体</p>
+            <p>生物制药</p>
+            <p>新型显示与精密制造</p>
+            <p>食品保健与特医食品</p>
+          </div>
+        </div>
+        <div>
+          <h3>联系信息</h3>
+          <p>地址：浙江省宁波市鄞州区泰康东路199号·宁波诺丁汉大学国际创新创业大楼</p>
+          <p>电话：178-5581-2272 / 186-6781-1077</p>
+          <p>邮箱：sofia@lxzn-tech.com / betty@lxzn-tech.com</p>
+          <p>公众号：宁波凌芯智能科技有限公司</p>
+        </div>
+      </div>
+    </footer>
+
+    <dialog class="modal" id="demo-modal">
+      <div class="modal-content">
+        <button class="modal-close" type="button" aria-label="关闭演示">×</button>
+        <h2>方案演示</h2>
+        <p>这里展示NOVA能碳智能体从现场接入、物理AI建模、边缘控制到能碳看板的完整链路。</p>
+        <div class="demo-flow">
+          <span>现场数据采集</span>
+          <span>数字孪生校准</span>
+          <span>AI策略寻优</span>
+          <span>边缘自治控制</span>
+          <span>能碳可视化</span>
+        </div>
+      </div>
+    </dialog>
+
+    <dialog class="modal" id="success-modal">
+      <div class="modal-content">
+        <button class="modal-close" type="button" aria-label="关闭提示">×</button>
+        <h2>提交成功</h2>
+        <p>我们的技术团队将在1-2个工作日内与您联系。</p>
+      </div>
+    </dialog>
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Organization",
+        "name": "宁波凌芯智能科技有限公司",
+        "alternateName": "LynxCore Intelligence",
+        "url": "https://www.lynxcore.com",
+        "email": ["sofia@lxzn-tech.com", "betty@lxzn-tech.com"],
+        "telephone": ["178-5581-2272", "186-6781-1077"],
+        "address": "浙江省宁波市鄞州区泰康东路199号·宁波诺丁汉大学国际创新创业大楼",
+        "makesOffer": {
+          "@type": "Offer",
+          "itemOffered": {
+            "@type": "Product",
+            "name": "NOVA能碳智能体",
+            "description": "新一代面向精密洁净室的AI能碳智能体"
+          }
+        }
+      }
+    </script>
+    <script src="script.js"></script>
+
+    <script>
+      // 合作模式页签：点击时实时同步滑钮、页签与内容面板状态
+      (function () {
+        const tabs = Array.from(document.querySelectorAll('.cooperation .tabs .tab[data-tab]'));
+        const panels = Array.from(document.querySelectorAll('.cooperation .tab-panel'));
+
+        if (!tabs.length) return;
+
+        function playSwitchAnimation(tab) {
+          tab.classList.remove('is-switching');
+          void tab.offsetWidth;
+          tab.classList.add('is-switching');
+
+          window.clearTimeout(tab.switchAnimationTimer);
+          tab.switchAnimationTimer = window.setTimeout(() => {
+            tab.classList.remove('is-switching');
+          }, 280);
+        }
+
+        function activateTab(activeTab, withAnimation = false) {
+          tabs.forEach((tab) => {
+            const isActive = tab === activeTab;
+            tab.classList.toggle('active', isActive);
+            tab.setAttribute('aria-selected', isActive ? 'true' : 'false');
+            tab.tabIndex = isActive ? 0 : -1;
+          });
+
+          panels.forEach((panel) => {
+            panel.classList.toggle('active', panel.id === activeTab.dataset.tab);
+          });
+
+          if (withAnimation) playSwitchAnimation(activeTab);
+        }
+
+        tabs.forEach((tab, index) => {
+          tab.addEventListener('click', () => activateTab(tab, true));
+
+          tab.addEventListener('keydown', (event) => {
+            if (!['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(event.key)) return;
+            event.preventDefault();
+
+            let nextIndex = index;
+            if (event.key === 'ArrowLeft') nextIndex = (index - 1 + tabs.length) % tabs.length;
+            if (event.key === 'ArrowRight') nextIndex = (index + 1) % tabs.length;
+            if (event.key === 'Home') nextIndex = 0;
+            if (event.key === 'End') nextIndex = tabs.length - 1;
+
+            tabs[nextIndex].focus();
+            activateTab(tabs[nextIndex], true);
+          });
+        });
+
+        activateTab(tabs.find((tab) => tab.classList.contains('active')) || tabs[0]);
+      })();
+    </script>
+  
+  </body>
+</html>
+
+
